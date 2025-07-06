@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "344783352960",
+    "project_id": "drawerfrontprojet",
+    "storage_bucket": "drawerfrontprojet.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:344783352960:android:415a48a7786fcb4ebf2265",
+        "android_client_info": {
+          "package_name": "com.maleksfeihi.monProjetFront"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDYVj8tjHhm7i4q0HcB03pyyrT-w9DBECw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
