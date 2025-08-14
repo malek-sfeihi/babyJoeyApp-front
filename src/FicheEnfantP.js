@@ -11,7 +11,7 @@ import { useNavigation } from '@react-navigation/native';
   const [id, setId] =  React.useState(route.params.paramKey );
   
   async function fetchEnfantById(id) {
-    fetch(`http://192.168.1.17:8080/api/enfant/${id}`)
+    fetch(`http://192.168.1.20:8080/api/enfant/${id}`)
       .then((response) => response.json())
       .then((responseJson) => {
         

@@ -39,7 +39,7 @@ const MealsScreenE = ({navigation}) => {
 
 
       const handleClick = async (id,key) => {
-        fetch('http://192.168.1.17:8080/api/deleterepas/'+id, requestOptionsD)
+        fetch('http://192.168.1.20:8080/api/deleterepas/'+id, requestOptionsD)
            .then(response => response.json())
            .then(data => console.log(data));
        delete Data[key];
@@ -53,7 +53,7 @@ const MealsScreenE = ({navigation}) => {
        const fetchData= React.useCallback(async () => {
         setRefreshing(true);
 
-          fetch('http://192.168.1.17:8080/api/repass')
+          fetch('http://192.168.1.20:8080/api/repass')
             .then((response) => response.json())
             .then((responseJson) => {
               

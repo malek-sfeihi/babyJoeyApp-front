@@ -1,4 +1,4 @@
-import React, {useState,useEffect}from 'react'
+import React, { useState, useEffect } from 'react';
 import {
   StyleSheet,
   Text,
@@ -7,258 +7,165 @@ import {
   Button,
   TouchableHighlight,
   TouchableOpacity,
-  Image, ScrollView,RefreshControl
-
+  Image,
+  ScrollView,
+  RefreshControl
 } from 'react-native';
-const HealthList = ({navigation}) =>
- {
 
-  const [searchQuery, setSearchQuery] = React.useState('');
+const HealthList = ({ navigation }) => {
+  const [searchQuery, setSearchQuery] = useState('');
   const [loading, setLoading] = useState(false);
-  const [refreshing, setRefreshing] = React.useState(false);
-  const onChangeSearch = query => setSearchQuery(query);
+  const [refreshing, setRefreshing] = useState(false);
+  const [fetchdata, setFetchdata] = useState([]);
+  const [Data, setData] = useState([]);
+
   useEffect(() => {
     fetchData();
   }, []);
-  const [fetchdata,setFetchdata] = useState([]);
-  const [Data, setData] = useState([]);
+
+  const onChangeSearch = (query) => setSearchQuery(query);
 
   async function fetchData() {
-   
-    fetch('http://192.168.1.17:8080/api/visites')
-      .then((response) => response.json())
-      .then((responseJson) => {
-        console.log(responseJson)
-        setData(responseJson);    
-           
-       
-      })
-      .catch((error) => {
-        console.error(error);
+    try {
+      const response = await fetch('http://192.168.1.20:8080/api/visites');
+      const json = await response.json();
+      console.log(json);
+      setData(json);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  const wait = (timeout) => new Promise(resolve => setTimeout(resolve, timeout));
+
+  const handleClick = async (id, key) => {
+    const requestOptionsD = {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' }
+    };
+
+    try {
+      await fetch(`http://192.168.1.20:8080/api/deletevisite/${id}`, requestOptionsD);
+      alert('Visite supprimée');
+      setRefreshing(true);
+      wait(100).then(() => {
+        fetchData();
+        setRefreshing(false);
       });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  async function fetchDataById(id) {
+    setLoading(true);
+    try {
+      const response = await fetch(`http://192.168.1.20:8080/api/enfant/${id}`);
+      const json = await response.json();
+      console.log(json);
+      setFetchdata(json);
+    } catch (error) {
+      console.error(error);
+    }
+    setLoading(false);
   }
-const requestOptionsD = {
-    method: 'DELETE',
-    headers: { 'Content-Type': 'application/json' }
-};
-const handleClick = async (id,key) => {
-  fetch('http://192.168.1.17:8080/api/deletevisite/'+id, requestOptionsD)
-     .then(response => response.json())
-     .then(data => console.log(data));
- delete Data[key];
- alert('user deleted')
-       setRefreshing(true);
-       wait(100).then(() => setRefreshing(false));
- 
-};
 
-const wait = (timeout) => {
-  return new Promise(resolve => setTimeout(resolve, timeout));
-}
-
-async function fetchDataById(id) {
-  setLoading(true);
-    fetch('http://192.168.1.17:8080/api/enfant/'+id)
-      .then((response) => response.json())
-      .then((responseJson) => {
-        
-        console.log(responseJson)
-        setFetchdata(responseJson); 
-
-       
-
-      })
-      .catch((error) => {
-        console.error(error);
-       });
- 
-
-  }
-  
- 
   return (
-  
-    
-<ScrollView refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={fetchData} />
-          } >
+    <ScrollView
+      refreshControl={
+        <RefreshControl refreshing={refreshing} onRefresh={fetchData} />
+      }
+    >
+      <View style={{ justifyContent: 'flex-start', alignItems: 'flex-start', flexDirection: 'row', flex: 1 }}>
+        <View style={styles.container}>
+          {/* Barre de recherche */}
+          <View style={styles.formContent}>
+            <View style={styles.inputContainer}>
+              <Image
+                style={[styles.icon, styles.inputIcon]}
+                source={{ uri: 'https://png.icons8.com/search/androidL/100/000000' }}
+              />
+              <TextInput
+                style={styles.inputs}
+                placeholder="Search"
+                underlineColorAndroid="transparent"
+                onChangeText={onChangeSearch}
+                value={searchQuery}
+              />
+            </View>
+          </View>
 
-    <View style={{ justifyContent: 'flex-start', alignItems: 'flex-start', flexDirection: 'row', flex: 1}}>
+          {/* Liste des visites */}
+          <View>
+            {Data.map((l, i) => (
+              <View key={i} style={styles.card}>
+                <Image style={styles.image} source={require('./steth.png')} />
+                <View style={styles.cardContent}>
+                  <Text style={styles.label}>👶 Enfant ID: <Text style={styles.value}>{l.idEnfant}</Text></Text>
+                  <Text style={styles.label}>📅 Date: <Text style={styles.value}>{l.dateVisite}</Text></Text>
+                  <Text style={styles.label}>📝 Description: <Text style={styles.value}>{l.description}</Text></Text>
+                  <Text style={styles.label}>👄 Bouche: <Text style={styles.value}>{l.mouth}</Text></Text>
+                  <Text style={styles.label}>👂 Oreilles: <Text style={styles.value}>{l.ears}</Text></Text>
+                  <Text style={styles.label}>👃 Nez: <Text style={styles.value}>{l.nose}</Text></Text>
+                  <Text style={styles.label}>💉 Vaccin: <Text style={styles.value}>{l.vaccin}</Text></Text>
+                  <Text style={styles.label}>🌡 Température: <Text style={styles.value}>{l.temperature} °C</Text></Text>
 
+                  <View style={styles.buttons}>
+                    <TouchableHighlight
+                      style={[styles.button, styles.view]}
+                      onPress={() => handleClick(l.id, i)}
+                    >
+                      <Image style={styles.icon} source={{ uri: 'https://img.icons8.com/color/trash' }} />
+                    </TouchableHighlight>
 
-     <View style={styles.container}>
-     
-       
-     <View style={styles.formContent}>
-       <View style={styles.inputContainer}>
-         <Image style={[styles.icon, styles.inputIcon]} source={{uri: 'https://png.icons8.com/search/androidL/100/000000'}}/>
-         <TextInput style={styles.inputs}
-             placeholder="Search"
-             underlineColorAndroid='transparent'
-             onChangeText={onChangeSearch}
-             value={searchQuery}
-             //onChangeText={(name_address) => this.setState({name_address})}
-             />
-       </View>
-     </View>
-<View>            
-
-     {Data.map((l,i)=> (
-                <TouchableOpacity key={i} style={styles.card} >
-              <Image style={styles.image}      source={require('./steth.png')}
-/>
-              <View style={styles.cardContent}>
-                <Text style={styles.name}>Enfant: {l.idEnfant}</Text>
-                <Text style={styles.name}>Date :{l.dateVisite}</Text>
-                <Text style={styles.name}>Description: {l.description}</Text>
-
-                <Text style={styles.name}>Bouche : {l.mouth}</Text>
-                
-                <Text style={styles.name}>Oreilles : {l.ears}</Text>
-                
-                <Text style={styles.name}>Temperature : {l.temperature}</Text>
-                
-                <Text style={styles.name}>Nez : {l.nose}</Text>
-
-                <Text style={styles.name}>Vaccins : {l.vaccin}</Text>
-
-
-                <View style={styles.buttons}>
-
-                <TouchableHighlight style={[styles.button, styles.view]} onPress={()=> handleClick(l.id,i)} >
-               <Image style={styles.icon} source={{ uri: 'https://img.icons8.com/color/trash' }} />
-               </TouchableHighlight>
-
-               <TouchableHighlight style={[styles.button, styles.view]} onPress={() =>navigation.navigate('UpdateHealth', {paramKey:l})}>
-               <Image style={styles.icon} source={{ uri: 'https://img.icons8.com/color/edit' }} />
-               </TouchableHighlight>
-
+                    <TouchableHighlight
+                      style={[styles.button, styles.view]}
+                      onPress={() => navigation.navigate('UpdateHealth', { paramKey: l })}
+                    >
+                      <Image style={styles.icon} source={{ uri: 'https://img.icons8.com/color/edit' }} />
+                    </TouchableHighlight>
+                  </View>
+                </View>
               </View>
-              </View>
-            </TouchableOpacity>
-
-      ))}
-      
+            ))}
+          </View>
+        </View>
       </View>
-     </View>
-     </View>
-     </ScrollView>
+    </ScrollView>
   );
-}
+};
+
 export default HealthList;
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: 'center',
-    },
-    box: {
-      padding:20,
-      marginTop:5,
-      marginBottom:5,
-      backgroundColor: 'white',
-      borderRadius: 20,
-    },
-  
-
-  button2: {
-    marginTop: 40,
-    color: 'white',
-    height: 40,
-    backgroundColor: '#FFC0F0',
-    borderRadius: 9,
   },
-  
-  boxContent: {
-    flex:1,
-    
-    alignItems: 'flex-start',
-    marginLeft:10,
-  },
-  title:{
-    fontSize:18,
-    color:"#151515",
-  },
-  description:{
-    fontSize:15,
-    color: "#646464",
-  },
-  buttons:{
+  formContent: {
     flexDirection: 'row',
-  },
-  view1:{
-    flexDirection: 'row'
-  },
-  button: {
-    height:35,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius:10,
-    width:50,
-    marginRight:5,
-    marginTop:5,
-  },
-  icon:{
-    width:20,
-    height:20,
-  },
-  formContent:{
-    flexDirection: 'row',
-    marginTop:30,
-    
+    marginTop: 30,
   },
   inputContainer: {
-      borderBottomColor: '#F5FCFF',
-      backgroundColor: '#FFFFFF',
-      borderRadius:30,
-      borderBottomWidth: 1,
-      height:45,
-      flexDirection: 'row',
-      alignItems:'center',
-      flex:1,
-      margin:10,
+    borderBottomColor: '#F5FCFF',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 30,
+    borderBottomWidth: 1,
+    height: 45,
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    margin: 10,
   },
-
-  iconBtnSearch:{
-    alignSelf:'center'
+  inputs: {
+    height: 45,
+    marginLeft: 16,
+    borderBottomColor: '#FFFFFF',
+    flex: 1,
   },
-  inputs:{
-      height:45,
-      marginLeft:16,
-      borderBottomColor: '#FFFFFF',
-      flex:1,
-  },
-  view: {
-    backgroundColor: "#eee",
-  },
-  forgot_button: {
-    height: 30,
-    marginBottom: 30,
-  },
-  loginBtn:{
-   width:"50%",
-  borderRadius:25,
-   backgroundColor:"#FFC0F0",
-   marginTop:20
-},
-
-cardContent : {
-    marginLeft:5,
-    marginTop:5
-  },
-  image: {
-    width:60,
-    height:60,
-    marginLeft:10,
-    marginTop:10
-  },
-
-
-
-  card:{
+  card: {
     shadowColor: '#00000021',
-    borderRadius:20,
+    borderRadius: 20,
     shadowOffset: {
       width: 0,
       height: 10,
@@ -266,38 +173,50 @@ cardContent : {
     shadowOpacity: 0.37,
     shadowRadius: 7.49,
     elevation: 12,
-
     marginVertical: 10,
-    marginHorizontal:20,
-    backgroundColor:"white",
-    flexBasis: '46%',
-    padding: 4,
-    flexDirection:'row'
+    marginHorizontal: 20,
+    backgroundColor: 'white',
+    flexDirection: 'row',
+    padding: 10,
   },
-name:{
-    fontSize:10,
-    color:"black",
-    fontFamily:'Roboto'
+  image: {
+    width: 60,
+    height: 60,
+    marginRight: 10,
+    alignSelf: 'center',
   },
-  position:{
-    fontSize:14,
-    flex:1,
-    alignSelf:'center',
-    color:"#696969"
+  cardContent: {
+    flex: 1,
+    justifyContent: 'center',
   },
-  about:{
-    marginHorizontal:10
+  label: {
+    fontSize: 13,
+    color: '#374151',
+    marginBottom: 4,
   },
-
-  followButton: {
-    marginTop:10,
-    height:35,
-    width:50,
+  value: {
+    fontWeight: 'bold',
+    color: '#111827',
+  },
+  buttons: {
+    flexDirection: 'row',
+    marginTop: 10,
+  },
+  button: {
+    height: 35,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius:30,
-    backgroundColor: "#00BFFF",
+    borderRadius: 10,
+    width: 50,
+    marginRight: 5,
+    backgroundColor: '#EEE',
   },
-
+  icon: {
+    width: 20,
+    height: 20,
+  },
+  view: {
+    backgroundColor: '#eee',
+  },
 });

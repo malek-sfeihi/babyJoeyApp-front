@@ -15,15 +15,16 @@ import { TextInput } from "react-native-paper";
 import Loader from "./Loader";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { AuthContext } from "./AuthContext";
+import PasswordField from "./PasswordField"; 
 
-import { registerForPushNotificationsAsync } from "./pushNotifications"; // ⚠️ chemin à adapter si besoin
+
+import { registerForPushNotificationsAsync } from "./pushNotifications"; 
 
 const AuthScreen = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [errortext, setErrortext] = useState("");
-  const [passwordVisible, setPasswordVisible] = useState(false);
 
   const { login } = useContext(AuthContext);
 
@@ -37,7 +38,7 @@ const AuthScreen = () => {
     setLoading(true);
 
     try {
-      const response = await fetch("http://192.168.1.17:8080/api/auth/signin", {
+      const response = await fetch("http://192.168.1.20:8080/api/auth/signin", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
@@ -75,7 +76,7 @@ const AuthScreen = () => {
 
     if (token && userId) {
       try {
-        const res = await fetch(`http://192.168.1.17:8080/api/users/${userId}/push-token`, {
+        const res = await fetch(`http://192.168.1.20:8080/api/users/${userId}/push-token`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ token }),
@@ -127,25 +128,8 @@ const AuthScreen = () => {
               outlineColor="#c3d0ff"
             />
 
-            <TextInput
-              label="Mot de passe"
-              mode="outlined"
-              value={password}
-              onChangeText={setPassword}
-              secureTextEntry={!passwordVisible}
-              placeholder="Mot de passe"
-              placeholderTextColor="#aaa"
-              style={styles.input}
-              right={
-                <TextInput.Icon
-                  name={passwordVisible ? "eye-off" : "eye"}
-                  onPress={() => setPasswordVisible(!passwordVisible)}
-                  color="#5678FF"
-                />
-              }
-              activeOutlineColor="#5678FF"
-              outlineColor="#c3d0ff"
-            />
+            <PasswordField password={password} setPassword={setPassword} />
+
 
             {errortext ? <Text style={styles.errorText}>{errortext}</Text> : null}
 

@@ -24,7 +24,7 @@ const ListMedcin = ({navigation}) =>
   const [fetchdata,setFetchdata] = useState([]);
   async function fetchData() {
    
-    fetch('http://192.168.1.17:8080/api/users')
+    fetch('http://192.168.1.20:8080/api/users')
       .then((response) => response.json())
       .then((responseJson) => {
         console.log(responseJson)
@@ -41,7 +41,7 @@ const ListMedcin = ({navigation}) =>
     headers: { 'Content-Type': 'application/json' }
 };
 const handleClick = async (id,key) => {
-  fetch('http://192.168.1.17:8080/api/deleteuser/'+id, requestOptionsD)
+  fetch('http://192.168.1.20:8080/api/deleteuser/'+id, requestOptionsD)
      .then(response => response.json())
      .then(data => console.log(data));
  delete Data[key];
@@ -57,7 +57,7 @@ const wait = (timeout) => {
 
 async function fetchDataById(id) {
   setLoading(true);
-    fetch('http://192.168.1.17:8080/api/user/'+id)
+    fetch('http://192.168.1.20:8080/api/user/'+id)
       .then((response) => response.json())
       .then((responseJson) => {
         

@@ -30,7 +30,7 @@ const MealsScreen = ({ navigation }) => {
   const fetchData = useCallback(async () => {
     setRefreshing(true);
     try {
-      const response = await fetch('http://192.168.1.17:8080/api/repass');
+      const response = await fetch('http://192.168.1.20:8080/api/repass');
       const json = await response.json();
       setData(json);
     } catch (error) {
@@ -41,7 +41,7 @@ const MealsScreen = ({ navigation }) => {
 
   const handleClick = async (id, index) => {
     try {
-      await fetch(`http://192.168.1.17:8080/api/deleterepas/${id}`, {
+      await fetch(`http://192.168.1.20:8080/api/deleterepas/${id}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
       });
@@ -78,7 +78,7 @@ const MealsScreen = ({ navigation }) => {
               </Card.Content>
 
 <Image
-  source={{ uri: `http://192.168.1.17:8080/RepasFile/${item.image}` }}
+  source={{ uri: `http://192.168.1.20:8080/RepasFile/${item.image}` }}
   style={styles.cardImage}
 />
 

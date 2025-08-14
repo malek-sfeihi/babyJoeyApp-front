@@ -86,7 +86,7 @@ function AddMedia({ navigation }) {
     });
 
     try {
-      const response = await fetch('http://192.168.1.17:8080/api/newmedia', {
+      const response = await fetch('http://192.168.1.20:8080/api/newmedia', {
         method: 'POST',
         headers: {
           'Content-Type': 'multipart/form-data',

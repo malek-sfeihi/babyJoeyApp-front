@@ -5,7 +5,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AuthContext, useAuth } from './AuthContext'
 // Composants
 import CustomDrawerContent from './CustomDrawerContent';
-import { CommonActions } from '@react-navigation/native' // <- ton composant custom
 import MediaStack from './MediaStack';
 import ActivityAstack from './ActivityAstack';
 
@@ -65,7 +64,7 @@ export default function TeacherDrawer() {
           ),
         }}
       />
-      <Drawer.Screen
+     { /*<Drawer.Screen
         name="MealScreen"
         component={MealStack}
         options={{
@@ -73,7 +72,7 @@ export default function TeacherDrawer() {
             <Image source={require('./restaurant.png')} style={{ width: 30, height: 30 }} />
           ),
         }}
-      />
+      />*/}
       <Drawer.Screen
         name="MediaScreen"
         component={MediaStack}

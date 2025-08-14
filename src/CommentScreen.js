@@ -59,7 +59,7 @@ const CommentScreen =() =>{
     };
         const AddComment = async () =>{
           setLoading(true);         
-          fetch('http://192.168.1.17:8080/api/newcomment', requestOptions)
+          fetch('http://192.168.1.20:8080/api/newcomment', requestOptions)
         .then(response => response.json())
         .then(data => {
 
@@ -93,7 +93,7 @@ const CommentScreen =() =>{
           setRefreshing(true);
   
           setLoading(true);
-          fetch('http://192.168.1.17:8080/api/comments')
+          fetch('http://192.168.1.20:8080/api/comments')
             .then((response) => response.json())
             .then((responseJson) => {
               

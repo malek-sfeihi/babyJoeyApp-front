@@ -27,7 +27,7 @@ import { Button, Card, Title, Paragraph,IconButton,Searchbar } from 'react-nativ
   const [fetchdata,setFetchdata] = useState([]);
   async function fetchData() {
    
-    fetch('http://192.168.1.17:8080/api/medias')
+    fetch('http://192.168.1.20:8080/api/medias')
       .then((response) => response.json())
       .then((responseJson) => {
         console.log(responseJson)
@@ -45,7 +45,7 @@ import { Button, Card, Title, Paragraph,IconButton,Searchbar } from 'react-nativ
     headers: { 'Content-Type': 'application/json' }
 };
   const handleClick = async (id,key) => {
-    fetch('http://192.168.1.17:8080/api/deletemedia/'+id, requestOptionsD)
+    fetch('http://192.168.1.20:8080/api/deletemedia/'+id, requestOptionsD)
        .then(response => response.json())
        .then(data => console.log(data));
    delete Data[key];

@@ -8,7 +8,7 @@ import { useNavigation } from '@react-navigation/native';
     fetchDataById(id)
   }, []);
   async function fetchDataById(id) {
-      fetch(`http://192.168.1.17:8080/api/user/${idParent}`)
+      fetch(`http://192.168.1.20:8080/api/user/${idParent}`)
         .then((response) => response.json())
         .then((responseJson) => {
           

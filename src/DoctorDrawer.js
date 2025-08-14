@@ -47,7 +47,7 @@ export default function DoctorDrawer() {
           }}
     >
       <Drawer.Screen
-        name="EnfantScreenD"
+        name="Liste Enfants"
         component={EnfantScreenDStack}
         options={{
           drawerIcon: () => (
@@ -58,7 +58,7 @@ export default function DoctorDrawer() {
         }}
       />
       <Drawer.Screen
-        name="HealthList"
+        name="Liste visites"
         component={HealthListDStack}
         options={{
           drawerIcon: () => (

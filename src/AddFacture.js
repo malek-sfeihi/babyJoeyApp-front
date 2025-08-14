@@ -30,7 +30,7 @@ const AddFacture = ({ navigation, route }) => {
   };
 
   const AjouterFacture = async () => {
-    fetch(`http://192.168.1.17:8080/api/newfactpaie`, requestOptions)
+    fetch(`http://192.168.1.20:8080/api/newfactpaie`, requestOptions)
       .then(response => response.json())
       .then(data => {
         console.log(JSON.stringify(data));

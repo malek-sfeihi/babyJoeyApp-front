@@ -17,7 +17,7 @@ const SelectStaff = ({ route, navigation }) => {
     setLoading(true)
     try {
       // Récupérer la liste des enseignants et admins
-      const response = await fetch("http://192.168.1.17:8080/api/users")
+      const response = await fetch("http://192.168.1.20:8080/api/users")
       if (response.ok) {
         const data = await response.json()
         setStaffList(data)
@@ -51,7 +51,7 @@ const SelectStaff = ({ route, navigation }) => {
 
       console.log("Données de conversation à envoyer:", conversationData)
 
-      const response = await fetch("http://192.168.1.17:8080/api/messaging/conversation", {
+      const response = await fetch("http://192.168.1.20:8080/api/messaging/conversation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(conversationData),

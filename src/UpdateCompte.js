@@ -28,7 +28,7 @@ const UpdateCompte = ({ route, navigation }) => {
     formData.append('password', password);
     formData.append('numtel', numtel);
 
-    fetch(`http://192.168.1.17:8080/api/updateuser/${id}`, {
+    fetch(`http://192.168.1.20:8080/api/updateuser/${id}`, {
       method: 'PUT',
       body: formData,
     })

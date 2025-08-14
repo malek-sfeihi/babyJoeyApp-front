@@ -26,7 +26,7 @@ const ListEnfant = ({route,navigation}) =>
 
 
   async function fetchEnfantById(id) {
-    fetch(`http://192.168.1.17:8080/api/enfantp/${id}`)
+    fetch(`http://192.168.1.20:8080/api/enfantp/${id}`)
       .then((response) => response.json())
       .then((responseJson) => {
         

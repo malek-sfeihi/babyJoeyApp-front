@@ -1,238 +1,353 @@
-import React, { useEffect, useRef, useState } from "react"
+
+"use client"
+
+import { useState, useRef } from "react"
 import {
   View,
   Text,
   TextInput,
   TouchableOpacity,
+  ScrollView,
   StyleSheet,
+  KeyboardAvoidingView,
   Platform,
+  StatusBar,
+  Dimensions,
 } from "react-native"
-import AsyncStorage from "@react-native-async-storage/async-storage"
-import { MaterialIcons } from "@expo/vector-icons"
-import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view"
+import axios from "axios"
 
-const ChatScreen = () => {
+const { width, height } = Dimensions.get("window")
+
+export default function ChatScreen() {
   const [messages, setMessages] = useState([])
-  const [inputText, setInputText] = useState("")
-  const [loading, setLoading] = useState(false)
-  const [parentId, setParentId] = useState(null)
-  const scrollViewRef = useRef(null)
-
-  useEffect(() => {
-    initializeChat()
-  }, [])
-
-  const initializeChat = async () => {
-    const storedUserId = await AsyncStorage.getItem("userId")
-    if (!storedUserId) return
-    setParentId(storedUserId)
-    const welcomeMessage = {
-      id: "welcome",
-      text: "Bonjour ! Posez-moi vos questions sur le jardin d'enfants.",
-      isUser: false,
-      timestamp: new Date(),
-      source: "SYSTEM",
-    }
-    setMessages([welcomeMessage])
-    loadChatHistory(storedUserId)
-  }
-
-  const loadChatHistory = async (parentId) => {
-    try {
-      const response = await fetch(`http://192.168.1.17:8080/api/chat/history/${parentId}`)
-      if (response.ok) {
-        const history = await response.json()
-        const historyMessages = history.slice(0, 5).flatMap((item, index) => [
-          {
-            id: `history-q-${index}`,
-            text: item.question,
-            isUser: true,
-            timestamp: new Date(item.createdAt),
-          },
-          {
-            id: `history-a-${index}`,
-            text: item.answer,
-            isUser: false,
-            timestamp: new Date(item.createdAt),
-            source: item.source,
-          },
-        ])
-        setMessages((prev) => [...prev, ...historyMessages])
-      }
-    } catch (error) {
-      console.error("Erreur historique:", error)
-    }
-  }
+  const [input, setInput] = useState("")
+  const [isTyping, setIsTyping] = useState(false)
+  const scrollRef = useRef()
 
   const sendMessage = async () => {
-    if (!inputText.trim() || loading || !parentId) return
-    const userMessage = {
-      id: Date.now().toString(),
-      text: inputText.trim(),
-      isUser: true,
-      timestamp: new Date(),
-    }
+    if (!input.trim()) return
+
+    const userMessage = { role: "user", content: input }
     setMessages((prev) => [...prev, userMessage])
-    setInputText("")
-    setLoading(true)
+    setInput("")
+    setIsTyping(true)
+
     try {
-      const response = await fetch("http://192.168.1.17:8080/api/chat/ask", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          question: userMessage.text,
-          parentId: Number.parseInt(parentId),
-        }),
+      const response = await axios.post("http://192.168.1.20:8080/api/chat", {
+        message: input,
       })
-      if (response.ok) {
-        const data = await response.json()
-        const botMessage = {
-          id: (Date.now() + 1).toString(),
-          text: data.answer,
-          isUser: false,
-          timestamp: new Date(),
-          source: data.source,
-        }
-        setMessages((prev) => [...prev, botMessage])
-      }
+      const botMessage = { role: "assistant", content: response.data }
+      setMessages((prev) => [...prev, botMessage])
+      scrollRef.current?.scrollToEnd({ animated: true })
     } catch (error) {
-      console.error("Erreur send:", error)
+      console.error("Erreur : ", error.message)
     } finally {
-      setLoading(false)
+      setIsTyping(false)
     }
   }
 
-  const renderMessage = (message) => (
-    <View
-      key={message.id}
-      style={[styles.messageContainer, message.isUser ? styles.userMessage : styles.botMessage]}
-    >
-      <Text style={styles.messageText}>{message.text}</Text>
-      {!message.isUser && message.source && (
-        <Text style={styles.sourceText}>
-          {message.source === "FAQ" ? "💡 FAQ" : message.source === "AI" ? "🤖 IA" : ""}
-        </Text>
-      )}
-      <Text style={styles.timestampText}>{message.timestamp.toLocaleTimeString()}</Text>
-    </View>
-  )
-
   return (
-    <KeyboardAwareScrollView
-      style={styles.container}
-      contentContainerStyle={styles.scrollContent}
-      extraScrollHeight={120}
-      enableOnAndroid={true}
-      keyboardShouldPersistTaps="handled"
-      showsVerticalScrollIndicator={false}
-      ref={scrollViewRef}
-    >
-      {messages.map(renderMessage)}
+    <View style={styles.container}>
+      <StatusBar barStyle="dark-content" backgroundColor="#f8f9fa" />
 
-      {loading && (
-        <View style={[styles.messageContainer, styles.botMessage]}>
-          <Text style={styles.loadingText}>Assistant en train d'écrire...</Text>
-        </View>
-      )}
-
-      {/* Zone de saisie de message */}
-      <View style={styles.inputContainer}>
-        <TextInput
-          style={styles.textInput}
-          value={inputText}
-          onChangeText={setInputText}
-          placeholder="Posez votre question..."
-          multiline
-          maxLength={500}
-          editable={!loading}
-        />
-        <TouchableOpacity
-          style={[
-            styles.sendButton,
-            (!inputText.trim() || loading) && styles.sendButtonDisabled,
-          ]}
-          onPress={sendMessage}
-          disabled={!inputText.trim() || loading}
-        >
-          <MaterialIcons name="send" size={24} color="white" />
-        </TouchableOpacity>
+      {/* Header */}
+      <View style={styles.header}>
+        <Text style={styles.title}>Your ✨ AI</Text>
+        <Text style={styles.subtitle}>Companion for</Text>
+        <Text style={styles.subtitle}>Everyday</Text>
       </View>
-    </KeyboardAwareScrollView>
+
+      {/* Robot Avatar */}
+      <View style={styles.robotContainer}>
+        <View style={styles.robot}>
+          <View style={styles.robotFace}>
+            <View style={styles.eye} />
+            <View style={styles.eye} />
+            <View style={styles.mouth} />
+          </View>
+        </View>
+      </View>
+
+      {/* Chat Messages */}
+      <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"} style={styles.chatContainer}>
+        <ScrollView
+          style={styles.messages}
+          ref={scrollRef}
+          onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: true })}
+          showsVerticalScrollIndicator={false}
+        >
+          {messages.length === 0 && (
+            <View style={styles.welcomeContainer}>
+              <View style={styles.speechBubble}>
+                <Text style={styles.welcomeText}>Hey there! 👋</Text>
+                <Text style={styles.welcomeText}>Need a boost?</Text>
+              </View>
+            </View>
+          )}
+
+          {messages.map((msg, idx) => (
+            <View
+              key={idx}
+              style={[styles.messageContainer, msg.role === "user" ? styles.userMessage : styles.botMessage]}
+            >
+              <Text style={[styles.messageText, msg.role === "user" ? styles.userText : styles.botText]}>
+                {msg.content}
+              </Text>
+            </View>
+          ))}
+
+          {isTyping && (
+            <View style={[styles.messageContainer, styles.botMessage]}>
+              <Text style={styles.typingText}>AI is typing...</Text>
+            </View>
+          )}
+        </ScrollView>
+
+        {/* Bottom Controls */}
+        <View style={styles.bottomContainer}>
+          <View style={styles.inputContainer}>
+            <TextInput
+              value={input}
+              onChangeText={setInput}
+              style={styles.input}
+              placeholder="Écris un message..."
+              placeholderTextColor="#999"
+              multiline
+            />
+            <TouchableOpacity onPress={sendMessage} style={styles.sendButton}>
+              <Text style={styles.sendButtonText}>→</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.controlButtons}>
+            <TouchableOpacity style={styles.sideButton}>
+              <Text style={styles.buttonIcon}>💬</Text>
+            </TouchableOpacity>
+
+            <TouchableOpacity style={styles.centerButton}>
+              <View style={styles.centerButtonInner} />
+            </TouchableOpacity>
+
+            <TouchableOpacity style={styles.sideButton}>
+              <Text style={styles.buttonIcon}>⋯</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </KeyboardAvoidingView>
+    </View>
   )
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#EFF5FF",
+    backgroundColor: "#f8f9fa",
   },
-  scrollContent: {
+  header: {
+    alignItems: "center",
+    paddingTop: 60,
+    paddingBottom: 20,
+  },
+  title: {
+    fontSize: 28,
+    fontWeight: "700",
+    color: "#2c3e50",
+    textAlign: "center",
+  },
+  subtitle: {
+    fontSize: 28,
+    fontWeight: "300",
+    color: "#7f8c8d",
+    textAlign: "center",
+  },
+  robotContainer: {
+    alignItems: "center",
+    marginVertical: 20,
+  },
+  robot: {
+    width: 120,
+    height: 140,
+    backgroundColor: "#ffffff",
+    borderRadius: 60,
+    justifyContent: "center",
+    alignItems: "center",
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 8,
+  },
+  robotFace: {
+    width: 80,
+    height: 60,
+    backgroundColor: "#2c3e50",
+    borderRadius: 15,
+    justifyContent: "center",
+    alignItems: "center",
+    flexDirection: "row",
+  },
+  eye: {
+    width: 8,
+    height: 8,
+    backgroundColor: "#3498db",
+    borderRadius: 4,
+    marginHorizontal: 8,
+  },
+  mouth: {
+    position: "absolute",
+    bottom: 12,
+    width: 12,
+    height: 6,
+    backgroundColor: "#3498db",
+    borderRadius: 3,
+  },
+  chatContainer: {
+    flex: 1,
+  },
+  messages: {
+    flex: 1,
+    paddingHorizontal: 20,
+  },
+  welcomeContainer: {
+    alignItems: "center",
+    marginTop: 20,
+  },
+  speechBubble: {
+    backgroundColor: "#ffffff",
     padding: 15,
-    paddingBottom: 150, // pour que l'input ne cache pas les messages
+    borderRadius: 20,
+    borderBottomLeftRadius: 5,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  welcomeText: {
+    fontSize: 16,
+    color: "#2c3e50",
+    textAlign: "center",
   },
   messageContainer: {
-    marginVertical: 4,
-    padding: 10,
-    borderRadius: 12,
-    maxWidth: "85%",
+    marginVertical: 8,
+    maxWidth: "80%",
   },
   userMessage: {
-    backgroundColor: "#B9FBC0",
     alignSelf: "flex-end",
+    backgroundColor: "#3498db",
+    borderRadius: 20,
+    borderBottomRightRadius: 5,
+    padding: 12,
   },
   botMessage: {
-    backgroundColor: "#FFF",
     alignSelf: "flex-start",
-    borderWidth: 1,
-    borderColor: "#E0E0E0",
+    backgroundColor: "#ffffff",
+    borderRadius: 20,
+    borderBottomLeftRadius: 5,
+    padding: 12,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
   },
   messageText: {
     fontSize: 16,
+    lineHeight: 22,
   },
-  timestampText: {
-    fontSize: 10,
-    color: "#666",
-    marginTop: 4,
-    alignSelf: "flex-end",
+  userText: {
+    color: "#ffffff",
   },
-  sourceText: {
-    fontSize: 12,
-    color: "#999",
-    marginTop: 4,
+  botText: {
+    color: "#2c3e50",
+  },
+  typingText: {
+    color: "#7f8c8d",
+    fontStyle: "italic",
+  },
+  bottomContainer: {
+    paddingHorizontal: 20,
+    paddingBottom: 40,
   },
   inputContainer: {
     flexDirection: "row",
-    marginTop: 10,
-    padding: 10,
-    borderTopWidth: 1,
-    borderColor: "#ddd",
-    backgroundColor: "#fff",
     alignItems: "flex-end",
-    borderRadius: 20,
+    backgroundColor: "#ffffff",
+    borderRadius: 25,
+    paddingHorizontal: 15,
+    paddingVertical: 10,
+    marginBottom: 20,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
-  textInput: {
+  input: {
     flex: 1,
-    padding: 10,
     fontSize: 16,
-    backgroundColor: "#F5F5F5",
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: "#ccc",
-    maxHeight: 120,
+    color: "#2c3e50",
+    maxHeight: 100,
+    paddingVertical: 5,
   },
   sendButton: {
-    marginLeft: 10,
-    backgroundColor: "#4B6CB7",
+    width: 40,
+    height: 40,
+    backgroundColor: "#3498db",
     borderRadius: 20,
-    padding: 10,
+    justifyContent: "center",
+    alignItems: "center",
+    marginLeft: 10,
   },
-  sendButtonDisabled: {
-    backgroundColor: "#aaa",
+  sendButtonText: {
+    color: "#ffffff",
+    fontSize: 18,
+    fontWeight: "bold",
   },
-  loadingText: {
-    fontStyle: "italic",
-    color: "#666",
+  controlButtons: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    paddingHorizontal: 40,
+  },
+  sideButton: {
+    width: 50,
+    height: 50,
+    backgroundColor: "#2c3e50",
+    borderRadius: 25,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  centerButton: {
+    width: 70,
+    height: 70,
+    backgroundColor: "#ffffff",
+    borderRadius: 35,
+    justifyContent: "center",
+    alignItems: "center",
+    borderWidth: 3,
+    borderColor: "#3498db",
+  },
+  centerButtonInner: {
+    width: 40,
+    height: 40,
+    backgroundColor: "#3498db",
+    borderRadius: 20,
+  },
+  buttonIcon: {
+    fontSize: 20,
+    color: "#ffffff",
   },
 })
-
-export default ChatScreen

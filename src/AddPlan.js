@@ -35,7 +35,7 @@ const AddPlan = ({ route, navigation }) => {
     formData.append('prenomEnfant', prenomEnfant);
     formData.append('date', currentDate);
 
-    await fetch('http://192.168.1.17:8080/api/newplanning', {
+    await fetch('http://192.168.1.20:8080/api/newplanning', {
       method: 'POST',
       body: formData,
     })

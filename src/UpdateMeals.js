@@ -31,7 +31,7 @@ const UpdateMeals = ({ route, navigation }) => {
   };
 
   const handleClickU = async (id) => {
-    fetch(`http://192.168.1.17:8080/api/repass/${id}`, requestOptionsU)
+    fetch(`http://192.168.1.20:8080/api/repass/${id}`, requestOptionsU)
       .then(response => response.json())
       .then(data => {
         Alert.alert('Succès', 'Repas modifié avec succès 🍽️');

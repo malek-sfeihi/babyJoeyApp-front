@@ -38,7 +38,7 @@ const ajouteCompte = async () =>
       formData.append('numtel', numtel);
       formData.append('roles', roles);*/
      
-      let res = await fetch('http://192.168.1.17:8080/api/auth/signup', {
+      let res = await fetch('http://192.168.1.20:8080/api/auth/signup', {
       method: 'POST', //Request Type
       headers: { 'Content-Type': 'application/json' },
       body:JSON.stringify({ username:username,password:password,nom:nom,prenom:prenom,email:email,numtel:numtel,roles:roles})

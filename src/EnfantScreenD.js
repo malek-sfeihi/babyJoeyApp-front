@@ -25,7 +25,7 @@ const EnfantScreenD = ({navigation}) =>
 
   async function fetchData() {
    
-    fetch('http://192.168.1.17:8080/api/enfants')
+    fetch('http://192.168.1.20:8080/api/enfants')
       .then((response) => response.json())
       .then((responseJson) => {
         console.log(responseJson)
@@ -42,7 +42,7 @@ const requestOptionsD = {
     headers: { 'Content-Type': 'application/json' }
 };
 const handleClick = async (id,key) => {
-  fetch('http://192.168.1.17:8080/api/deleteenfant/'+id, requestOptionsD)
+  fetch('http://192.168.1.20:8080/api/deleteenfant/'+id, requestOptionsD)
      .then(response => response.json())
      .then(data => console.log(data));
  delete Data[key];
@@ -58,7 +58,7 @@ const wait = (timeout) => {
 
 async function fetchDataById(id) {
   setLoading(true);
-    fetch('http://192.168.1.17:8080/api/enfant/'+id)
+    fetch('http://192.168.1.20:8080/api/enfant/'+id)
       .then((response) => response.json())
       .then((responseJson) => {
         

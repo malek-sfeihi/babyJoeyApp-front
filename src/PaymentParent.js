@@ -65,7 +65,7 @@ const PaymentParent = () => {
   const fetchFactures = async (id) => {
     try {
       setRefreshing(true);
-      const response = await fetch(`http://192.168.1.17:8080/api/factureP/${id}`);
+      const response = await fetch(`http://192.168.1.20:8080/api/factureP/${id}`);
       const data = await response.json();
       setFactures(data);
     } catch (error) {
@@ -118,39 +118,43 @@ const PaymentParent = () => {
 };
 
 export default PaymentParent;
-
 const styles = StyleSheet.create({
   container: {
     padding: 20,
     paddingBottom: 40,
+    backgroundColor: "#FFFCF7", // beige clair très doux
   },
   title: {
     fontSize: 22,
-    marginBottom: 15,
+    marginBottom: 20,
     fontWeight: 'bold',
-    color: '#1CC6AD',
     textAlign: 'center',
+    color: "#F97316", // orange doux (tailwind orange-500)
+    letterSpacing: 0.5,
   },
   card: {
-    backgroundColor: '#F9F9F9',
-    marginBottom: 15,
-    borderRadius: 10,
-    elevation: 3,
+    backgroundColor: "#FFF7ED", // beige-orange très léger
+    marginBottom: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: "#FCD34D", // jaune doux, donne chaleur
+    padding: 16,
   },
   label: {
-    fontSize: 16,
-    color: '#333',
+    fontSize: 15,
+    color: "#7C2D12", // marron/orange foncé
     fontWeight: '600',
     marginBottom: 4,
   },
   value: {
     fontWeight: 'normal',
-    color: '#555',
+    color: "#4B5563", // gris foncé moderne
   },
   emptyText: {
     textAlign: 'center',
-    marginTop: 20,
-    fontSize: 16,
-    color: '#999',
+    marginTop: 30,
+    fontSize: 15,
+    color: "#A8A29E", // gris doux
+    fontStyle: "italic",
   },
 });

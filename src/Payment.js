@@ -59,7 +59,7 @@ const Payment =({route}) =>{
       const fetchData = React.useCallback(async () => {
         setRefreshing(true);
 {/* /${id} */}
-        fetch(`http://192.168.1.17:8080/api/factureP/${id}`) 
+        fetch(`http://192.168.1.20:8080/api/factureP/${id}`) 
           .then((response) => response.json())
           .then((responseJson) => {
             

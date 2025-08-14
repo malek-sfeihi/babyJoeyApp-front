@@ -47,7 +47,7 @@ const Health = ({ route }) => {
   }, []);
 
   async function fetchDataById(id) {
-    fetch(`http://192.168.1.17:8080/api/enfant/${id}`)
+    fetch(`http://192.168.1.20:8080/api/enfant/${id}`)
       .then((response) => response.json())
       .then((responseJson) => {
         setFetchdata(responseJson);
@@ -74,7 +74,7 @@ const Health = ({ route }) => {
     };
 
     setLoading(true);
-    fetch('http://192.168.1.17:8080/api/newvisite/', requestOptions)
+    fetch('http://192.168.1.20:8080/api/newvisite/', requestOptions)
       .then(response => response.json())
       .then(data => {
         alert(username + ' visite added');

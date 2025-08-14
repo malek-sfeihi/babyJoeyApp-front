@@ -27,7 +27,7 @@ const Planning = ({ route }) => {
 
   const fetchData = async () => {
     try {
-      const res = await fetch(`http://192.168.1.17:8080/api/planningE/${enfant.id}`);
+      const res = await fetch(`http://192.168.1.20:8080/api/planningE/${enfant.id}`);
       const json = await res.json();
       setData(json);
     } catch (err) {
@@ -59,7 +59,7 @@ const Planning = ({ route }) => {
           data.map((l, i) => (
             <View key={i} style={styles.card}>
               <Image
-                source={{ uri: `http://192.168.1.17:8080/api/images/enfants/${enfant.imageEnfant}` }}
+                source={{ uri: `http://192.168.1.20:8080/api/images/enfants/${enfant.imageEnfant}` }}
                 style={styles.avatar}
               />
               <View style={styles.cardContent}>

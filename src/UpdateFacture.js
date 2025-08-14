@@ -30,7 +30,7 @@ const UpdateFacture = ({ route, navigation }) => {
       body: formData,
     };
 
-    fetch(`http://192.168.1.17:8080/api/updatefactpaie/${id}`, requestOptionsU)
+    fetch(`http://192.168.1.20:8080/api/updatefactpaie/${id}`, requestOptionsU)
       .then((response) => response.json())
       .then((data) => {
         alert('Facture modifiée');

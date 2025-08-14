@@ -35,7 +35,7 @@ const CommentResponse = ({ route, navigation }) => {
   }, []);
 
   const handleClickU = async (id) => {
-    fetch(`http://192.168.1.17:8080/api/updatecomment/${id}`, {
+    fetch(`http://192.168.1.20:8080/api/updatecomment/${id}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: reponse,

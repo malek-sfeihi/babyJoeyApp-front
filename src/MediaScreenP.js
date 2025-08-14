@@ -27,7 +27,7 @@ import { Button, Card, Title, Paragraph,IconButton,Searchbar } from 'react-nativ
   const [fetchdata,setFetchdata] = useState([]);
   async function fetchData() {
    
-    fetch('http://192.168.1.17:8080/api/medias')
+    fetch('http://192.168.1.20:8080/api/medias')
       .then((response) => response.json())
       .then((responseJson) => {
         console.log(responseJson)

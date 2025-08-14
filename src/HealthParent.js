@@ -43,7 +43,7 @@ const HealthParent = () => {
 
     const fetchEnfants = async () => {
       try {
-        const response = await fetch(`http://192.168.1.17:8080/api/enfantp/${parentId}`);
+        const response = await fetch(`http://192.168.1.20:8080/api/enfantp/${parentId}`);
         const data = await response.json();
         setEnfants(data);
         
@@ -66,7 +66,7 @@ const HealthParent = () => {
     const fetchVisites = async () => {
       try {
         setRefreshing(true);
-        const response = await fetch(`http://192.168.1.17:8080/api/visites/enfant/${idEnfant}`);
+        const response = await fetch(`http://192.168.1.20:8080/api/visites/enfant/${idEnfant}`);
         const data = await response.json();
         setVisites(data);
       } catch (error) {

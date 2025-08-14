@@ -15,6 +15,7 @@ import { AuthContext } from './AuthContext';
 import ChatScreen from './ChatScreen';
 import CommentParentStack from './CommentParentStack';
 import MessagingStack from './MessagingStack'; 
+import FicheEnfant from './FicheEnfant';
 
 const Drawer = createDrawerNavigator();
 
@@ -22,14 +23,14 @@ export default function ParentDrawer() {
  
    const { logout } = useContext(AuthContext);
  
-  const handleLogout = () => { // Retirez le paramètre navigation
+  const handleLogout = () => { 
      Alert.alert('Logout', 'Êtes-vous sûr de vouloir vous déconnecter ?', [
        { text: 'Annuler' },
        {
          text: 'Confirmer',
          onPress: async () => {
            await logout();
-           navigation.replace('AuthScreen'); // Utilisez navigation du hook
+           navigation.replace('AuthScreen'); 
          },
        },
      ]);
@@ -60,7 +61,7 @@ export default function ParentDrawer() {
           drawerInactiveBackgroundColor: 'transparent',
         }}
       />
-      <Drawer.Screen
+   {/*   <Drawer.Screen
         name="Meal"
         component={RepasParent}
         options={{
@@ -70,9 +71,9 @@ export default function ParentDrawer() {
           drawerActiveBackgroundColor: 'rgba(198, 195, 28, 0.2)', // ou une autre couleur transparente
           drawerInactiveBackgroundColor: 'transparent',
         }}
-      />
+      /> */}
       <Drawer.Screen
-        name="Activity"
+        name="Activités du jour"
         component={ActivityParent}
         options={{
           drawerIcon: () => (
@@ -94,7 +95,7 @@ export default function ParentDrawer() {
         }}
       />
       <Drawer.Screen
-        name="Media"
+        name="Gallerie"
         component={MediaScreenStackParent}
         options={{
           drawerIcon: () => (
@@ -105,14 +106,14 @@ export default function ParentDrawer() {
         }}
       />
       <Drawer.Screen
-        name="Messages"
+        name="Conversations"
         component={MessagingStack}
         options={{
           drawerIcon: () => <Image source={require("./messaging.png")} style={{ width: 30, height: 30 }} />,
         }}
       />
       <Drawer.Screen
-        name="Health"
+        name="Visite médecin"
         component={HealthParent}
         options={{
           drawerIcon: () => (
@@ -123,7 +124,7 @@ export default function ParentDrawer() {
         }}
       />
       <Drawer.Screen
-        name="Payment"
+        name="Liste des factures"
         component={PaymentParent}
         options={{
           drawerIcon: () => (
@@ -135,7 +136,7 @@ export default function ParentDrawer() {
       />
 
       <Drawer.Screen
-        name="Chat"
+        name="Chat Bot"
         component={ChatScreen}
         options={{
           drawerIcon: () => (
@@ -145,6 +146,7 @@ export default function ParentDrawer() {
           drawerInactiveBackgroundColor: 'transparent',
         }}
       />
+     
 
        <Drawer.Screen
        name="Logout"

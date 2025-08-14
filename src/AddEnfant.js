@@ -51,7 +51,7 @@ const AddEnfant = ({ navigation, route }) => {
         type: type,
       });
 
-      const response = await fetch('http://192.168.1.17:8080/api/newenfant', {
+      const response = await fetch('http://192.168.1.20:8080/api/newenfant', {
         method: 'POST',
         body: formData,
         headers: {

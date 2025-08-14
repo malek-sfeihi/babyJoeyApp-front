@@ -24,7 +24,7 @@ const ActivityA = ({ navigation }) => {
   const fetchData = useCallback(async () => {
     setRefreshing(true);
     try {
-      const res = await fetch('http://192.168.1.17:8080/api/activities'); // ⚠️ ajoute http://
+      const res = await fetch('http://192.168.1.20:8080/api/activities'); 
       const json = await res.json();
       setData(json);
     } catch (e) {
@@ -46,7 +46,7 @@ const ActivityA = ({ navigation }) => {
 
   const handleClick = async (id, index) => {
     try {
-      await fetch(`http://192.168.1.17:8080/api/deleteactivity/${id}`, {
+      await fetch(`http://192.168.1.20:8080/api/deleteactivity/${id}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
       });

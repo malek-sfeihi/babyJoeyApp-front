@@ -23,7 +23,7 @@ const ListParent = ({ navigation }) => {
 
   async function fetchData() {
     try {
-      const res = await fetch('http://192.168.1.17:8080/api/users');
+      const res = await fetch('http://192.168.1.20:8080/api/users');
       const json = await res.json();
       setData(json);
       setFilteredData(json); // initialiser les données filtrées
@@ -33,7 +33,7 @@ const ListParent = ({ navigation }) => {
   }
 
   const handleClick = async (id, key) => {
-    await fetch('http://192.168.1.17:8080/api/deleteuser/' + id, {
+    await fetch('http://192.168.1.20:8080/api/deleteuser/' + id, {
       method: 'DELETE',
       headers: { 'Content-Type': 'application/json' },
     });

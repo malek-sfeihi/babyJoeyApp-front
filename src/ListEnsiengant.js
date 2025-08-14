@@ -22,7 +22,7 @@ const ListEnseignant = ({ navigation }) => {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('http://192.168.1.17:8080/api/users');
+      const res = await fetch('http://192.168.1.20:8080/api/users');
       const json = await res.json();
       setData(json);
     } catch (err) {
@@ -32,7 +32,7 @@ const ListEnseignant = ({ navigation }) => {
 
   const handleDelete = async (id, index) => {
     try {
-      await fetch('http://192.168.1.17:8080/api/deleteuser/' + id, {
+      await fetch('http://192.168.1.20:8080/api/deleteuser/' + id, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' }
       });

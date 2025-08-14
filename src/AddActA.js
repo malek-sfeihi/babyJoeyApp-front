@@ -14,12 +14,16 @@ import * as ImagePicker from 'expo-image-picker';
 const wait = (timeout) => new Promise(resolve => setTimeout(resolve, timeout));
 
 const UpdateActivityA = ({ route, navigation }) => {
-  const [refreshing, setRefreshing] = useState(false);
-  const [imageActiviteU, setImageActiviteU] = useState(route.params.paramKey.imageActivite);
-  const [nameActiviteU, setNameActiviteU] = useState(route.params.paramKey.nameActivite);
-  const [id] = useState(route.params.paramKey.id);
+  const activityParam = route?.params?.paramKey;
 
-  const handleClickU = async () => {
+  const [imageActiviteU, setImageActiviteU] = useState(activityParam?.imageActivite || '');
+  const [nameActiviteU, setNameActiviteU] = useState(activityParam?.nameActivite || '');
+  const [id] = useState(activityParam?.id || null); // null si c’est un ajout
+  const [refreshing, setRefreshing] = useState(false);
+
+  const isUpdate = !!id; // true si on modifie, false si on ajoute
+
+  const handleSubmit = async () => {
     const formData = new FormData();
     formData.append('nameActivite', nameActiviteU);
 
@@ -35,9 +39,15 @@ const UpdateActivityA = ({ route, navigation }) => {
       });
     }
 
+    const url = isUpdate
+      ? `http://192.168.1.20:8080/api/updateactivity/${id}`
+      : `http://192.168.1.20:8080/api/newactivity`;
+
+    const method = isUpdate ? 'PUT' : 'POST';
+
     try {
-      const response = await fetch(`http://192.168.1.17:8080/api/updateactivity/${id}`, {
-        method: 'PUT',
+      const response = await fetch(url, {
+        method,
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -45,13 +55,13 @@ const UpdateActivityA = ({ route, navigation }) => {
       });
 
       const data = await response.json();
-      Alert.alert('Succès', 'Activité modifiée avec succès');
+      Alert.alert('Succès', isUpdate ? 'Activité modifiée avec succès' : 'Activité ajoutée avec succès');
       navigation.navigate('ActivityA');
       setRefreshing(true);
       wait(100).then(() => setRefreshing(false));
     } catch (error) {
       console.error('Erreur :', error);
-      Alert.alert('Erreur', 'Échec de la modification');
+      Alert.alert('Erreur', 'Échec de l’opération');
     }
   };
 
@@ -83,12 +93,14 @@ const UpdateActivityA = ({ route, navigation }) => {
     <ScrollView style={{ backgroundColor: '#F9F9FB' }}>
       <View style={{ flexDirection: 'row', flex: 1 }}>
         <View style={styles.container}>
-          <Text style={styles.title}>Modifier l'activité</Text>
+          <Text style={styles.title}>
+            {isUpdate ? "Modifier l'activité" : "Ajouter une activité"}
+          </Text>
 
           <Text style={styles.label}>Nom de l'activité</Text>
           <TextInput
             style={styles.input}
-            placeholder="Modifier le nom"
+            placeholder="Nom de l'activité"
             placeholderTextColor="#aaa"
             onChangeText={setNameActiviteU}
             value={nameActiviteU}
@@ -113,8 +125,10 @@ const UpdateActivityA = ({ route, navigation }) => {
             </TouchableOpacity>
           </View>
 
-          <TouchableOpacity style={styles.updateBtn} onPress={handleClickU}>
-            <Text style={styles.updateText}>✅ Modifier</Text>
+          <TouchableOpacity style={styles.updateBtn} onPress={handleSubmit}>
+            <Text style={styles.updateText}>
+              {isUpdate ? "✅ Modifier" : "➕ Ajouter"}
+            </Text>
           </TouchableOpacity>
         </View>
       </View>

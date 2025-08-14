@@ -11,7 +11,7 @@ const ListeEnfantsParent = ({ navigation }) => {
       try {
        // const userId = 18; // test forcé
         if (!userId) return; // sécurité si userId pas encore chargé
-        const res = await fetch(`http://192.168.1.17:8080/api/enfantp/${userId}`);
+        const res = await fetch(`http://192.168.1.20:8080/api/enfantp/${userId}`);
         const data = await res.json();
         setEnfants(data);
       } catch (error) {
@@ -37,7 +37,7 @@ const ListeEnfantsParent = ({ navigation }) => {
           }
         >
         {/*  <Image
-            source={{ uri: `http://192.168.1.17:8080/api/images/enfants/${enfant.imageEnfant}` }}
+            source={{ uri: `http://192.168.1.20:8080/api/images/enfants/${enfant.imageEnfant}` }}
             style={styles.avatar}
           /> */}
           <Image

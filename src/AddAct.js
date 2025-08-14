@@ -65,7 +65,7 @@ let formData = new FormData();
 
     };
         const AddActivity = async () =>{
-          fetch('http://192.168.1.17:8080/api/newactivity', requestOptions)
+          fetch('http://192.168.1.20:8080/api/newactivity', requestOptions)
         .then(response => response.json())
         .then(data => {
 

@@ -24,7 +24,7 @@ const PlanningE = ({navigation}) =>
   const [fetchdata,setFetchdata] = useState([]);
   async function fetchData() {
    
-    fetch('http://192.168.1.17:8080/api/plannings')
+    fetch('http://192.168.1.20:8080/api/plannings')
       .then((response) => response.json())
       .then((responseJson) => {
         console.log(responseJson)
@@ -41,7 +41,7 @@ const PlanningE = ({navigation}) =>
     headers: { 'Content-Type': 'application/json' }
 };
 const handleClick = async (id,key) => {
-  fetch('http://192.168.1.17:8080/api/deleteplanning/'+id, requestOptionsD)
+  fetch('http://192.168.1.20:8080/api/deleteplanning/'+id, requestOptionsD)
      .then(response => response.json())
      .then(data => console.log(data));
  delete Data[key];
@@ -57,7 +57,7 @@ const wait = (timeout) => {
 
 async function fetchDataById(id) {
   setLoading(true);
-    fetch('http://192.168.1.17:8080/api/planning/'+id)
+    fetch('http://192.168.1.20:8080/api/planning/'+id)
       .then((response) => response.json())
       .then((responseJson) => {
         
@@ -75,7 +75,7 @@ async function fetchDataById(id) {
   }
   async function fetchDataByIdEnfant(id_enfant) {
     setLoading(true);
-      fetch('http://192.168.1.17:8080/api/enfant/'+id_enfant)
+      fetch('http://192.168.1.20:8080/api/enfant/'+id_enfant)
         .then((response) => response.json())
         .then((responseJson) => {
           

@@ -55,7 +55,7 @@ export default function AdminDrawer() {
       }}
     >
       <Drawer.Screen
-        name="PlanningA"
+        name="Planning Des enfants"
         component={PlanningStack}
         options={{
           drawerIcon: () => (
@@ -65,7 +65,7 @@ export default function AdminDrawer() {
           drawerInactiveBackgroundColor: 'transparent',
         }}
       />
-      <Drawer.Screen
+      {/*<Drawer.Screen
         name="MealScreen"
         component={MealStack}
         options={{
@@ -75,9 +75,9 @@ export default function AdminDrawer() {
           drawerActiveBackgroundColor: 'rgba(198, 195, 28, 0.2)', // ou une autre couleur transparente
           drawerInactiveBackgroundColor: 'transparent',
         }}
-      />
+      /> */}
       <Drawer.Screen
-        name="MediaScreen"
+        name="Événementielles"
         component={MediaStack}
         options={{
           drawerIcon: () => (
@@ -96,7 +96,7 @@ export default function AdminDrawer() {
               }}
             />
       <Drawer.Screen
-        name="ActivityA"
+        name="Liste des activités"
         component={ActivityAstack}
         options={{
           drawerIcon: () => (
@@ -107,7 +107,7 @@ export default function AdminDrawer() {
         }}
       />
       <Drawer.Screen
-        name="Compte"
+        name="Liste des comptes"
         component={CompteStack}
         options={{
           drawerIcon: () => (
@@ -118,7 +118,7 @@ export default function AdminDrawer() {
         }}
       />
       <Drawer.Screen
-        name="EnfantScreen"
+        name="Liste des enfants"
         component={EnfantStack}
         options={{
           drawerIcon: () => (
@@ -129,7 +129,7 @@ export default function AdminDrawer() {
         }}
       />
       <Drawer.Screen
-        name="HealthA"
+        name="Liste des visites"
         component={HealthStack}
         options={{
           drawerIcon: () => (
@@ -151,7 +151,7 @@ export default function AdminDrawer() {
         }}
       />
       <Drawer.Screen
-        name="PaymentA"
+        name="Liste des factures"
         component={PaymentStack}
         options={{
           drawerIcon: () => (

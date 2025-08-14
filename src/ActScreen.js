@@ -39,7 +39,7 @@ const ActScreen = ({navigation}) => {
        const fetchData= React.useCallback(async () => {
         setRefreshing(true);
 
-          fetch('http://192.168.1.17:8080/api/activities')
+          fetch('http://192.168.1.20:8080/api/activities')
             .then((response) => response.json())
             .then((responseJson) => {
               

@@ -28,7 +28,7 @@ function AppNavigator() {
   if (userRole === "ROLE_ADMIN") return <AdminDrawer />;
   if (userRole === "ROLE_PARENT") return <ParentDrawer />;
   if (userRole === "ROLE_DOCTEUR") return <DoctorDrawer />;
-  if (userRole === "ROLE_ENSEIGNANT") return <TeacherDrawer />;
+  if (userRole === "ROLE_ENSEIGNANT") return <AdminDrawer />;
 
   return <AuthScreen />; // fallback
 }

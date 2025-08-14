@@ -24,7 +24,7 @@ const MediaScreen = ({ navigation }) => {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('http://192.168.1.17:8080/api/medias');
+      const res = await fetch('http://192.168.1.20:8080/api/medias');
       const json = await res.json();
       setData(json);
     } catch (error) {
@@ -34,7 +34,7 @@ const MediaScreen = ({ navigation }) => {
 
   const handleClick = async (id, key) => {
     try {
-      await fetch(`http://192.168.1.17:8080/api/deletemedia/${id}`, {
+      await fetch(`http://192.168.1.20:8080/api/deletemedia/${id}`, {
         method: 'DELETE',
         headers: { 'Content-Type': 'application/json' },
       });

@@ -29,7 +29,7 @@ const CommentScreenA = ({ navigation }) => {
   };
 
   const handleClick = async (id, key) => {
-    fetch('http://192.168.1.17:8080/api/deletecommentaire/' + id, requestOptionsD)
+    fetch('http://192.168.1.20:8080/api/deletecommentaire/' + id, requestOptionsD)
       .then(response => response.json())
       .then(data => console.log(data));
 
@@ -42,7 +42,7 @@ const CommentScreenA = ({ navigation }) => {
   const fetchData = async () => {
     setRefreshing(true);
 
-    fetch('http://192.168.1.17:8080/api/comments')
+    fetch('http://192.168.1.20:8080/api/comments')
       .then((response) => response.json())
       .then((responseJson) => {
         setData(responseJson);

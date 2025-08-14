@@ -53,7 +53,7 @@ const handleClickU = async (id) => {
 
   try {
     const response = await fetch(
-      `http://192.168.1.17:8080/api/updateenfant/${id}`,
+      `http://192.168.1.20:8080/api/updateenfant/${id}`,
       {
         method: "PUT",
         body: formData,

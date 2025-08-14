@@ -11,7 +11,6 @@ import { Feather, MaterialIcons } from '@expo/vector-icons';
 
 const PlanningEnfantParent = ({ route }) => {
   const enfant = route?.params?.enfant;
-
   const [data, setData] = useState([]);
   const [refreshing, setRefreshing] = useState(false);
   const [currentDate, setCurrentDate] = useState('');
@@ -27,7 +26,7 @@ const PlanningEnfantParent = ({ route }) => {
 
   const fetchData = async () => {
     try {
-      const res = await fetch(`http://192.168.1.17:8080/api/planningE/${enfant.id}`);
+      const res = await fetch(`http://192.168.1.20:8080/api/planningE/${enfant.id}`);
       const json = await res.json();
       setData(json);
     } catch (err) {
@@ -42,6 +41,12 @@ const PlanningEnfantParent = ({ route }) => {
     }
   }, []);
 
+  // Fonction pour déterminer la couleur du nom
+  const getNameColor = () => {
+    const colors = ['#E91E63', '#9C27B0', '#4CAF50', '#FF9800', '#2196F3'];
+    return colors[Math.floor(Math.random() * colors.length)];
+  };
+
   if (!enfant) {
     return (
       <View style={styles.errorContainer}>
@@ -52,40 +57,58 @@ const PlanningEnfantParent = ({ route }) => {
 
   return (
     <ScrollView
-      style={{ backgroundColor: '#F9FAFB' }}
+      style={styles.container}
       refreshControl={
         <RefreshControl refreshing={refreshing} onRefresh={fetchData} />
       }
     >
-      <View style={styles.container}>
+      <View style={styles.header}>
         <View style={styles.dateContainer}>
           <Feather name="calendar" size={16} color="#2563EB" />
           <Text style={styles.dateText}>{currentDate}</Text>
         </View>
-
         <Text style={styles.title}>
           Planning de {enfant.nom} {enfant.prenon}
         </Text>
+      </View>
 
+      <View style={styles.listContainer}>
         {data.length === 0 ? (
-          <Text style={{ textAlign: 'center', marginTop: 20 }}>Aucun planning trouvé</Text>
+          <View style={styles.emptyContainer}>
+            <MaterialIcons name="event-note" size={64} color="#CCCCCC" />
+            <Text style={styles.emptyText}>Aucun planning trouvé</Text>
+            <Text style={styles.emptySubText}>Les plannings apparaîtront ici une fois créés</Text>
+          </View>
         ) : (
           data.map((l, i) => (
-            <View key={i} style={styles.card}>
-              <Image
-                source={{ uri: enfant.imageEnfant }}
-                style={styles.avatar}
-              />
-              <View style={styles.cardContent}>
-                <Text style={styles.dayDate}>{l.date}</Text>
+            <View key={i} style={styles.planningItem}>
+              {/* Photo de profil */}
+              <View style={styles.avatarContainer}>
+                <Image source={{ uri: enfant.imageEnfant }} style={styles.avatar} />
+              </View>
 
-                <View style={styles.timeRow}>
-                  <MaterialIcons name="access-time" size={18} color="#10B981" />
-                  <Text style={styles.timeText}>Arrivée : {l.dateariveplanning}</Text>
+              {/* Nom de l'enfant et date */}
+              <View style={styles.nameContainer}>
+                <Text style={[styles.childName, { color: getNameColor() }]}>
+                  {enfant.prenon}
+                </Text>
+                <Text style={styles.dateText}>{l.date}</Text>
+              </View>
+
+              {/* Badges d'horaires */}
+              <View style={styles.timeContainer}>
+                <View style={styles.timeBadge}>
+                  <Text style={styles.timeNumber}>
+                    {l.dateariveplanning}
+                  </Text>
+                  <Text style={styles.timeLabel}>Arrival</Text>
                 </View>
-                <View style={styles.timeRow}>
-                  <MaterialIcons name="access-time" size={18} color="#EF4444" />
-                  <Text style={styles.timeText}>Sortie : {l.datedepartplanning}</Text>
+                
+                <View style={[styles.timeBadge, styles.departureBadge]}>
+                  <Text style={styles.timeNumber}>
+                    {l.datedepartplanning}
+                  </Text>
+                  <Text style={styles.timeLabel}>Departure</Text>
                 </View>
               </View>
             </View>
@@ -101,71 +124,123 @@ export default PlanningEnfantParent;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#F8F9FA',
+  },
+  header: {
     padding: 20,
-  },
-  errorContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  errorText: {
-    color: 'red',
-    fontSize: 16,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 16,
-    textAlign: 'center',
+    paddingBottom: 10,
   },
   dateContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'flex-end',
-    marginBottom: 10,
+    marginBottom: 15,
   },
   dateText: {
     fontSize: 12,
     color: '#6B7280',
     marginLeft: 6,
   },
-  card: {
-    backgroundColor: '#FFF',
-    borderRadius: 16,
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    marginBottom: 16,
-    padding: 12,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 4,
+  title: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    color: '#111827',
+    marginTop: 10,
   },
-  avatar: {
-    width: 70,
-    height: 70,
-    borderRadius: 35,
-    marginRight: 15,
-    borderColor: '#E5E7EB',
-    borderWidth: 1,
+  listContainer: {
+    paddingHorizontal: 20,
+    paddingTop: 10,
   },
-  cardContent: {
-    flex: 1,
-  },
-  dayDate: {
-    fontSize: 13,
-    color: '#6B7280',
-    marginBottom: 6,
-  },
-  timeRow: {
+  planningItem: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 20,
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: 2,
+    marginBottom: 15,
+    paddingVertical: 20,
+    paddingHorizontal: 20,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.05,
+    shadowRadius: 10,
+    elevation: 3,
   },
-  timeText: {
-    fontSize: 13,
-    color: '#374151',
-    marginLeft: 6,
+  avatarContainer: {
+    position: 'relative',
+  },
+  avatar: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    borderWidth: 2,
+    borderColor: '#F0F0F0',
+  },
+  nameContainer: {
+    flex: 1,
+    marginLeft: 20,
+  },
+  childName: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginBottom: 4,
+  },
+  timeContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  timeBadge: {
+    backgroundColor: '#FF8A50',
+    borderRadius: 25,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    marginLeft: 8,
+    minWidth: 60,
+    alignItems: 'center',
+  },
+  departureBadge: {
+    backgroundColor: '#FFB366',
+  },
+  timeNumber: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: 'bold',
+  },
+  timeLabel: {
+    color: '#FFFFFF',
+    fontSize: 8,
+    marginTop: 2,
+    opacity: 0.9,
+  },
+  emptyContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 60,
+  },
+  emptyText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#6B7280',
+    marginTop: 16,
+  },
+  emptySubText: {
+    fontSize: 14,
+    color: '#9CA3AF',
+    marginTop: 8,
+    textAlign: 'center',
+  },
+  errorContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#F8F9FA',
+  },
+  errorText: {
+    color: '#EF4444',
+    fontSize: 16,
+    fontWeight: 'bold',
   },
 });

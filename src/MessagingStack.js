@@ -7,7 +7,7 @@ import SelectStaff from './SelectStaff';
 
 const Stack = createStackNavigator();
 
-export default function PlanningStack() {
+export default function MessagingStack() {
   return (
     <Stack.Navigator screenOptions={{ headerShown: true }}>
       <Stack.Screen name="MessagingScreen" component={MessagingScreen} options={{ headerShown: false }} />

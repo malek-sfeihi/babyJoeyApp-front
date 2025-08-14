@@ -69,7 +69,7 @@ let formData = new FormData();
 
     };
         const AddRepas = async () =>{
-          fetch('http://192.168.1.17:8080/api/newrepas', requestOptions)
+          fetch('http://192.168.1.20:8080/api/newrepas', requestOptions)
         .then(response => response.json())
         .then(data => {
 

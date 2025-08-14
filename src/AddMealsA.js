@@ -64,7 +64,7 @@ const openCamera = async () => {
     formData.append('description', description);
 
     try {
-      const response = await fetch('http://192.168.1.17:8080/api/newrepas', {
+      const response = await fetch('http://192.168.1.20:8080/api/newrepas', {
         method: 'POST',
         body: formData,
         headers: {

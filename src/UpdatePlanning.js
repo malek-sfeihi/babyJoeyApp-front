@@ -21,7 +21,7 @@ const UpdatePlanning = ({ route, navigation }) => {
     formData.append('datedepartplanning', datedepartplanning);
     formData.append('dateariveplanning', dateariveplanning);
 
-    await fetch(`http://192.168.1.17:8080/api/updateplanning/${id}`, {
+    await fetch(`http://192.168.1.20:8080/api/updateplanning/${id}`, {
       method: 'PUT',
       body: formData,
     })

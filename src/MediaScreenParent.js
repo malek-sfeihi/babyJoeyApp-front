@@ -22,7 +22,7 @@ const MediaScreenParent = ({ navigation }) => {
 
   const fetchData = async () => {
     try {
-      const res = await fetch('http://192.168.1.17:8080/api/medias');
+      const res = await fetch('http://192.168.1.20:8080/api/medias');
       const json = await res.json();
       setData(json);
     } catch (error) {

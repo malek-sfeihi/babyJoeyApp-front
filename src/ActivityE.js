@@ -38,7 +38,7 @@ const ActivityE = ({navigation}) => {
 
 
       const handleClick = async (id,key) => {
-        fetch('http://192.168.1.17:8080/api/deleteactivity/'+id, requestOptionsD)
+        fetch('http://192.168.1.20:8080/api/deleteactivity/'+id, requestOptionsD)
            .then(response => response.json())
            .then(data => console.log(data));
        delete Data[key];
@@ -52,7 +52,7 @@ const ActivityE = ({navigation}) => {
        const fetchData= React.useCallback(async () => {
         setRefreshing(true);
 
-          fetch('http://192.168.1.17:8080/api/activities')
+          fetch('http://192.168.1.20:8080/api/activities')
             .then((response) => response.json())
             .then((responseJson) => {
               
